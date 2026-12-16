@@ -1,0 +1,89 @@
+:root {
+  --ink: #14202b;
+  --muted: #5b6875;
+  --bg: #f6f4ef;
+  --card: #ffffff;
+  --brand: #22306B;
+  --brand-ink: #ffffff;
+  --line: #d9d5cc;
+  --scam: #b3261e;
+  --suspicious: #b85c00;
+  --none: #4a5670;
+  --radius: 14px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; padding-bottom: env(safe-area-inset-bottom); }
+[hidden] { display: none !important; }
+
+.proto-band {
+  background: #ffe9a8; color: #4a3800; font-size: 14px; text-align: center;
+  padding: calc(env(safe-area-inset-top) + 6px) 12px 6px;
+}
+main { max-width: 560px; margin: 0 auto; padding: 16px 20px 40px; }
+.screen.center { text-align: center; padding-top: 30vh; }
+
+h1 { font-size: 28px; line-height: 1.2; margin: 12px 0 10px; }
+h2 { font-size: 19px; margin: 22px 0 8px; }
+p { margin: 0 0 12px; }
+.hint { color: var(--muted); font-size: 15px; }
+.muted { color: var(--muted) !important; }
+
+.top { display: flex; align-items: center; gap: 10px; }
+.brand { font-weight: 700; font-size: 22px; color: var(--brand); flex: 1; }
+.logo { display: block; margin: 12px 0; border-radius: 16px; }
+.logo-small { border-radius: 10px; }
+
+button, .filebtn {
+  font: inherit; display: block; width: 100%; min-height: 52px;
+  border-radius: var(--radius); border: 0; margin: 10px 0; padding: 12px 16px;
+  text-align: center; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.primary { background: var(--brand); color: var(--brand-ink); font-weight: 600; }
+.primary:disabled { opacity: .4; }
+.big { min-height: 64px; font-size: 21px; }
+.secondary { background: var(--card); color: var(--brand); border: 2px solid var(--brand); font-weight: 600; }
+.link { background: none; color: var(--brand); text-decoration: underline; min-height: 44px; }
+.small { font-size: 15px; }
+.back { background: none; color: var(--brand); width: auto; min-height: 44px; padding: 0; margin: 0; text-align: left; }
+.lang { width: auto; min-height: 40px; margin: 0; padding: 6px 12px; background: var(--card); border: 1px solid var(--line); color: var(--brand); font-weight: 600; }
+
+.filebtn { position: relative; }
+.filebtn input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 10px; }
+.card h2 { margin-top: 14px; }
+textarea {
+  width: 100%; font: inherit; font-size: 17px; padding: 12px; border: 1px solid var(--line);
+  border-radius: 10px; resize: vertical; background: #fcfcfb;
+}
+.or { text-align: center; color: var(--muted); margin: 14px 0; }
+#shot-preview img { display: block; max-width: 100%; max-height: 260px; margin: 8px auto 0; border-radius: 8px; border: 1px solid var(--line); }
+
+.steps li, ol li, ul li { margin-bottom: 8px; }
+
+.spinner {
+  width: 48px; height: 48px; margin: 0 auto 18px; border-radius: 50%;
+  border: 5px solid var(--line); border-top-color: var(--brand); animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 3s; } }
+
+.verdict { border-radius: var(--radius); padding: 22px 18px; color: #fff; margin-top: 8px; }
+.verdict-label { font-size: 28px; font-weight: 700; }
+.v-scam { background: var(--scam); }
+.v-suspicious { background: var(--suspicious); }
+.v-none { background: var(--none); }
+.proto-note { font-size: 14px; color: var(--muted); margin-top: 8px; }
+.callback { background: #fff4e5; border-left: 5px solid var(--suspicious); border-radius: 10px; padding: 12px 14px; margin: 18px 0; }
+.callback p { margin: 6px 0 0; }
+
+fieldset { border: 1px solid var(--line); border-radius: 10px; margin: 14px 0; padding: 8px 14px; }
+fieldset label { display: block; padding: 6px 0; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 13px; white-space: pre-wrap; min-height: 60px; }
+#env { word-break: break-all; font-size: 12px; }

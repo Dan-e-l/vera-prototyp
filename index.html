@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#22306B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vera">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Vera (Prototyp)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/vera-icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<link rel="stylesheet" href="app.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="proto-band" data-t="protoBand"></div>
+
+<main id="app">
+
+  <!-- Installationsanleitung (nur im Browser, nicht in der installierten App) -->
+  <section id="s-install" class="screen" hidden>
+    <img class="logo" src="icons/vera-icon.svg" alt="" width="72" height="72">
+    <h1 data-t="installTitle"></h1>
+    <p data-t="installIntro"></p>
+    <ol class="steps" id="install-steps"></ol>
+    <p class="hint" data-t="installHint"></p>
+    <button class="secondary" data-go="home" data-t="installSkip"></button>
+  </section>
+
+  <!-- Start -->
+  <section id="s-home" class="screen" hidden>
+    <header class="top">
+      <img class="logo-small" src="icons/vera-icon.svg" alt="" width="40" height="40">
+      <div class="brand">Vera</div>
+      <button class="lang" id="lang-toggle" aria-label="Sprache / Language"></button>
+    </header>
+    <h1 data-t="homeTitle"></h1>
+    <p data-t="homeIntro"></p>
+    <button class="primary big" data-go="check" data-t="homeCheck"></button>
+    <button class="link" data-go="howto" data-t="homeHowto"></button>
+    <button class="link small muted" data-go="lead" data-t="homeLead"></button>
+  </section>
+
+  <!-- Prüfen: Text einfügen oder Screenshot wählen -->
+  <section id="s-check" class="screen" hidden>
+    <button class="back" data-go="home" data-t="back"></button>
+    <h1 data-t="checkTitle"></h1>
+
+    <div class="card">
+      <h2 data-t="textTitle"></h2>
+      <textarea id="msg" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"></textarea>
+      <button class="secondary" id="paste-btn" data-t="pasteBtn"></button>
+      <p class="hint" id="paste-hint" data-t="pasteHint"></p>
+    </div>
+
+    <div class="or" data-t="or"></div>
+
+    <div class="card">
+      <h2 data-t="shotTitle"></h2>
+      <label class="secondary filebtn">
+        <span data-t="shotBtn"></span>
+        <input type="file" id="shot" accept="image/*">
+      </label>
+      <div id="shot-preview" hidden>
+        <img id="shot-img" alt="">
+        <button class="link small" id="shot-remove" data-t="shotRemove"></button>
+      </div>
+    </div>
+
+    <button class="primary big" id="run-check" data-t="runCheck" disabled></button>
+    <button class="link" data-go="howto" data-t="homeHowto"></button>
+  </section>
+
+  <!-- Warten -->
+  <section id="s-wait" class="screen center" hidden>
+    <div class="spinner" aria-hidden="true"></div>
+    <p data-t="waiting"></p>
+  </section>
+
+  <!-- Ergebnis -->
+  <section id="s-result" class="screen" hidden>
+    <div class="verdict" id="verdict">
+      <div class="verdict-label" id="verdict-label"></div>
+    </div>
+    <p class="proto-note" data-t="resultProtoNote"></p>
+    <h2 data-t="whyTitle"></h2>
+    <ul id="why"></ul>
+    <h2 data-t="nextTitle"></h2>
+    <p id="next"></p>
+    <div class="callback" id="callback" hidden>
+      <strong data-t="callbackTitle"></strong>
+      <p data-t="callbackText"></p>
+    </div>
+    <button class="primary big" id="again" data-t="again"></button>
+    <button class="link" data-go="home" data-t="toHome"></button>
+  </section>
+
+  <!-- So kopierst du eine Nachricht -->
+  <section id="s-howto" class="screen" hidden>
+    <button class="back" data-go="back" data-t="back"></button>
+    <h1 data-t="howtoTitle"></h1>
+    <h2 data-t="howtoCopyTitle"></h2>
+    <ol id="howto-copy"></ol>
+    <h2 data-t="howtoShotTitle"></h2>
+    <ol id="howto-shot"></ol>
+  </section>
+
+  <!-- Testleitung -->
+  <section id="s-lead" class="screen" hidden>
+    <button class="back" data-go="home" data-t="back"></button>
+    <h1 data-t="leadTitle"></h1>
+    <p class="hint" data-t="leadIntro"></p>
+    <fieldset>
+      <legend data-t="leadNext"></legend>
+      <label><input type="radio" name="forced" value="auto" checked> <span data-t="leadAuto"></span></label>
+      <label><input type="radio" name="forced" value="scam"> <span data-t="vScam"></span></label>
+      <label><input type="radio" name="forced" value="suspicious"> <span data-t="vSuspicious"></span></label>
+      <label><input type="radio" name="forced" value="none"> <span data-t="vNone"></span></label>
+    </fieldset>
+    <fieldset>
+      <legend data-t="leadStyle"></legend>
+      <label><input type="radio" name="style" value="simple" checked> <span data-t="leadSimple"></span></label>
+      <label><input type="radio" name="style" value="normal"> <span data-t="leadNormal"></span></label>
+    </fieldset>
+    <h2 data-t="leadLog"></h2>
+    <p class="hint" data-t="leadLogHint"></p>
+    <pre id="log"></pre>
+    <button class="secondary" id="log-clear" data-t="leadClear"></button>
+    <p class="hint" id="env"></p>
+  </section>
+
+</main>
+</body>
+</html>

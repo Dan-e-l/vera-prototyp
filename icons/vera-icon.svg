@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>Vera</title>
+  <rect width="512" height="512" fill="#22306B"/>
+  <path d="M152 176 L256 360 L360 176" fill="none" stroke="#F4EDE1" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="256" cy="190" r="32" fill="#F2A65A"/>
+</svg>
